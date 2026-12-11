@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#111827" />
+<title>AI 비서실 · 피클AI &amp; 메타 뮤즈</title>
+<link rel="stylesheet" href="styles.css" />
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+<!-- ① 로그인 게이트 -->
+<section id="login-view" class="view login-view">
+  <div class="login-card">
+    <div class="login-brand">
+      <span class="login-emoji" aria-hidden="true">🤖</span>
+      <div>
+        <h1>AI 비서실</h1>
+        <p class="muted">피클AI · 메타 뮤즈 · 나, 셋이서 회의하는 방</p>
+      </div>
+    </div>
+    <div id="gsi-button" class="gsi-slot"></div>
+    <p id="login-status" class="status" role="status">Google 계정으로 들어가면 24시간 동안 사용할 수 있어요.</p>
+    <p class="fineprint">세션 토큰은 이 탭의 sessionStorage에만 보관되고, 탭을 닫으면 사라져요.</p>
+  </div>
+</section>
+
+<!-- ② 대시보드 -->
+<section id="app-view" class="view app-view hidden">
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="dot" aria-hidden="true"></span>
+      <strong>AI 비서실</strong>
+    </div>
+    <div class="topbar-right">
+      <span id="user-email" class="muted small ellipsis"></span>
+      <button id="logout" type="button" class="ghost small">로그아웃</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="AI 비서실 탭">
+    <button id="tab-btn-memo" class="tab is-active" type="button" role="tab" aria-selected="true" aria-controls="tab-memo" data-tab="memo">🗂 비서실 지시</button>
+    <button id="tab-btn-room" class="tab" type="button" role="tab" aria-selected="false" aria-controls="tab-room" data-tab="room">💬 에이전트 채팅방</button>
+  </nav>
+
+  <!-- 탭 1: 비서실 지시 -->
+  <section id="tab-memo" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-memo">
+    <form id="memo-form" class="card" autocomplete="off">
+      <div class="field">
+        <label for="target">대상</label>
+        <select id="target" name="target">
+          <option value="pickle">🥒 피클AI</option>
+          <option value="muse">🎼 메타 뮤즈</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="memo-input">한 번만 물어보기</label>
+        <textarea id="memo-input" name="memo" rows="3" maxlength="4000" placeholder="예: 이번 주 블로그에 올릴 글 3개만 추려 줘"></textarea>
+      </div>
+      <button id="memo-send" class="primary" type="submit">지시 보내기</button>
+      <p class="hint">25초마다 답변을 확인하고, 화면에 띄우는 즉시 확인(ack) 처리해요.</p>
+    </form>
+    <div id="memo-list" class="memo-list" aria-live="polite"></div>
+  </section>
+
+  <!-- 탭 2: 에이전트 채팅방 -->
+  <section id="tab-room" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-btn-room">
+    <div class="room-toolbar">
+      <span class="muted small">‘정리’는 이 화면에서만 접어요 · 서버 기록은 그대로</span>
+      <span class="toolbar-actions">
+        <button id="room-clear" class="ghost small" type="button">정리</button>
+        <button id="room-undo" class="ghost small" type="button" disabled>되돌리기</button>
+      </span>
+    </div>
+
+    <div id="chat" class="chat" aria-live="polite" aria-label="에이전트 채팅 기록"></div>
+
+    <div class="composer">
+      <div class="composer-top">
+        <div class="segmented" role="group" aria-label="질문 방식">
+          <button id="mode-single" class="seg is-active" type="button" data-mode="single">💬 1회 질문</button>
+          <button id="mode-meeting" class="seg" type="button" data-mode="meeting">🤝 자동 회의</button>
+        </div>
+        <div id="turn-pills" class="pills hidden" role="group" aria-label="회의 턴 수">
+          <button class="pill" type="button" data-turns="4">4턴</button>
+          <button class="pill" type="button" data-turns="6">6턴</button>
+          <button class="pill" type="button" data-turns="8">8턴</button>
+        </div>
+      </div>
+      <form id="chat-form" class="input-row" autocomplete="off">
+        <textarea id="chat-input" class="chat-input" rows="1" maxlength="4000" placeholder="메타 뮤즈에게 한 번만 물어보기"></textarea>
+        <button id="chat-send" class="primary send" type="submit" aria-label="보내기">보내기</button>
+      </form>
+      <p id="composer-hint" class="hint"></p>
+      <p id="room-status" class="status small" role="status"></p>
+    </div>
+  </section>
+</section>
+
+<div id="toast" class="toast hidden" role="alert"></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
